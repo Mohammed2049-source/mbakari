@@ -4,96 +4,64 @@
     name: 'Wireless Noise-Cancelling Headphones',
     category: 'Electronics',
     price: 299.99,
-    originalPrice: 399.99,
-    rating: 4.8,
-    reviews: 234,
-    badge: 'sale',
     emoji: '🎧',
-    description: 'Premium wireless sound with deep bass, long battery life, and smart noise reduction built for focused work and travel.'
+    description: 'Wireless headphones for listening while working, studying, or travelling. The listing does not include a manufacturer, model number, battery-life figure, or supported connection details.'
   },
   {
     id: 2,
     name: 'Smart Watch Pro Series X',
     category: 'Electronics',
     price: 449.99,
-    originalPrice: null,
-    rating: 4.9,
-    reviews: 189,
-    badge: 'new',
     emoji: '⌚',
-    description: 'Track health, productivity, and movement with an elegant smartwatch designed for everyday performance.'
+    description: 'A smartwatch listing for people comparing wearable devices. The manufacturer, supported phone models, sensors, battery life, and warranty have not been specified.'
   },
   {
     id: 3,
     name: 'Premium Leather Backpack',
     category: 'Fashion',
     price: 189.99,
-    originalPrice: 249.99,
-    rating: 4.7,
-    reviews: 156,
-    badge: 'sale',
     emoji: '🎒',
-    description: 'Minimal, durable, and polished enough for work meetings, travel, and daily commutes.'
+    description: 'A backpack listed for commuting and travel. The listing does not specify dimensions, capacity, materials, pocket layout, or care instructions; confirm these details before buying.'
   },
   {
     id: 4,
-    name: 'Ultra-Slim Laptop 15" M3',
+    name: '15-inch Laptop',
     category: 'Electronics',
     price: 1299.99,
-    originalPrice: null,
-    rating: 4.9,
-    reviews: 312,
-    badge: 'new',
     emoji: '💻',
-    description: 'Lightweight design, sharp visuals, and all-day power for creators, remote workers, and modern professionals.'
+    description: 'A laptop listing for work, study, or everyday computing. The manufacturer, processor, memory, storage, operating system, ports, and warranty are not provided.'
   },
   {
     id: 5,
     name: 'Smart Home Hub Controller',
     category: 'Home & Living',
     price: 199.99,
-    originalPrice: 279.99,
-    rating: 4.6,
-    reviews: 98,
-    badge: 'sale',
     emoji: '🏠',
-    description: 'Control lighting, climate, and security from one integrated, user-friendly home automation hub.'
+    description: 'A home automation hub listing. Supported devices, communication standards, app requirements, installation steps, and compatibility information are not specified.'
   },
   {
     id: 6,
     name: 'Professional Camera Drone',
     category: 'Electronics',
     price: 899.99,
-    originalPrice: null,
-    rating: 4.8,
-    reviews: 145,
-    badge: 'hot',
     emoji: '🚁',
-    description: 'Capture cinematic visuals and explore new angles with a responsive drone designed for reliability.'
+    description: 'A camera drone listing for aerial photography. Camera and video specifications, flight time, included equipment, local operating requirements, and warranty are not provided.'
   },
   {
     id: 7,
     name: 'Ergonomic Office Chair Pro',
     category: 'Home & Living',
     price: 549.99,
-    originalPrice: 699.99,
-    rating: 4.7,
-    reviews: 203,
-    badge: 'sale',
     emoji: '🪑',
-    description: 'Supportive posture design, smooth motion, and all-day comfort built for productive workspaces.'
+    description: 'An office chair listing for a home or workplace. The dimensions, materials, adjustment options, assembly requirements, and warranty have not been specified.'
   },
   {
     id: 8,
     name: 'Fitness Tracker Band Elite',
     category: 'Sports',
     price: 149.99,
-    originalPrice: null,
-    rating: 4.5,
-    reviews: 267,
-    badge: 'new',
     emoji: '💪',
-    description: 'Stay on top of workouts, movement goals, and recovery with a sleek motion-friendly fitness tracker.'
+    description: 'A wearable activity tracker listing. The manufacturer, supported phone models, sensors, water resistance, battery life, and warranty are not provided.'
   }
 ];
 
@@ -114,36 +82,22 @@ function getActiveFilter() {
 }
 
 function renderProductCard(product) {
-  const filledStars = Math.round(product.rating);
-
   return `
     <article class="product-card">
-      <span class="product-badge ${product.badge}">${product.badge === 'hot' ? 'Hot' : product.badge}</span>
-      <button class="wishlist-btn" type="button" aria-label="Add to wishlist">
-        <i class="fa-regular fa-heart"></i>
-      </button>
-
-      <div class="product-image">${product.emoji}</div>
+      <div class="product-image" aria-hidden="true">${product.emoji}</div>
 
       <div class="product-info">
         <div class="product-category">${product.category}</div>
         <h3>${product.name}</h3>
-
-        <div class="rating-row" aria-label="${product.rating} out of 5 stars">
-          ${Array.from({ length: 5 }, (_, index) => `<i class="fa-solid fa-star ${index < filledStars ? 'filled' : ''}"></i>`).join('')}
-          <span>(${product.reviews})</span>
-        </div>
-
         <p>${product.description}</p>
 
         <div class="price-row">
           <strong>${formatCurrency(product.price)}</strong>
-          ${product.originalPrice ? `<span>${formatCurrency(product.originalPrice)}</span>` : ''}
         </div>
 
         <div class="card-actions">
           <a class="secondary-link" href="product.html?id=${product.id}">View detail</a>
-          <button class="add-to-cart-btn" type="button" onclick="addToCart(${product.id})">Add</button>
+          <button class="add-to-cart-btn" type="button" onclick="addToCart(${product.id})">Add to preview</button>
         </div>
       </div>
     </article>
@@ -173,36 +127,37 @@ function renderProductDetail() {
   if (!container) return;
 
   const params = new URLSearchParams(window.location.search);
-  const productId = Number(params.get('id') || 1);
-  const product = products.find(item => item.id === productId) || products[0];
-  const filledStars = Math.round(product.rating);
+  const productId = Number(params.get('id'));
+  const product = products.find(item => item.id === productId);
+
+  if (!product) {
+    container.innerHTML = `
+      <div class="empty-checkout">
+        <h1>Product not found</h1>
+        <p>That product is not in the current catalogue.</p>
+        <a class="btn btn-primary" href="shop.html">Browse the catalogue</a>
+      </div>
+    `;
+    return;
+  }
 
   container.innerHTML = `
     <div class="product-detail-layout">
       <div class="detail-gallery">
         <div class="detail-image">${product.emoji}</div>
-        <div class="detail-gallery-grid">
-          <div>${product.emoji}</div>
-          <div>${product.category === 'Electronics' ? '📱' : product.category === 'Fashion' ? '🧥' : product.category === 'Home & Living' ? '🏡' : '🏋️'}</div>
-          <div>${product.badge === 'new' ? '✨' : '🔥'}</div>
-        </div>
+        <p class="catalogue-notice">Illustrative icon only. A product photograph has not been supplied.</p>
       </div>
 
       <div class="detail-copy">
         <div class="kicker">${product.category}</div>
         <h1>${product.name}</h1>
 
-        <div class="rating-row" aria-label="${product.rating} out of 5 stars">
-          ${Array.from({ length: 5 }, (_, index) => `<i class="fa-solid fa-star ${index < filledStars ? 'filled' : ''}"></i>`).join('')}
-          <span>(${product.reviews} reviews)</span>
-        </div>
-
         <div class="detail-price-row">
           <strong>${formatCurrency(product.price)}</strong>
-          ${product.originalPrice ? `<span>${formatCurrency(product.originalPrice)}</span>` : ''}
         </div>
 
         <p>${product.description}</p>
+        <p class="catalogue-notice">Before relying on this listing, confirm that the product is available and that its specifications, price, shipping cost, warranty, and return terms are current.</p>
 
         <div class="detail-actions">
           <div class="qty-selector">
@@ -211,13 +166,12 @@ function renderProductDetail() {
             <button class="qty-btn" type="button" aria-label="Increase quantity" onclick="changeQtyFromDetail(1)">+</button>
           </div>
 
-          <button class="add-to-cart-btn large" type="button" onclick="addToCart(${product.id})">Add to cart</button>
+          <button class="add-to-cart-btn large" type="button" onclick="addToCart(${product.id})">Add to cart preview</button>
         </div>
 
         <div class="info-list">
-          <div><i class="fa-solid fa-truck-fast"></i> Free express shipping on eligible orders</div>
-          <div><i class="fa-solid fa-shield-halved"></i> Secure payment and easy returns</div>
-          <div><i class="fa-solid fa-star"></i> Trusted by 50K+ customers</div>
+          <div><i class="fa-solid fa-circle-info"></i> Online ordering and payment are not available on this site.</div>
+          <div><i class="fa-solid fa-circle-info"></i> No shipping, warranty, or returns terms have been published.</div>
         </div>
       </div>
     </div>
@@ -294,7 +248,7 @@ function addToCart(productId) {
 
   saveCart();
   updateCartUI();
-  showToast(`${product.name} added to cart.`);
+  showToast(`${product.name} added to your local cart preview.`);
 }
 
 function changeQty(productId, step) {
@@ -385,55 +339,17 @@ function initHeader() {
   }
 }
 
-function initCountdown() {
-  const daysEl = document.getElementById('days');
-  const hoursEl = document.getElementById('hours');
-  const minutesEl = document.getElementById('minutes');
-  const secondsEl = document.getElementById('seconds');
-
-  if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
-
-  const end = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000 + 14 * 60 * 60 * 1000);
-
-  const updateTimer = () => {
-    const diff = end - new Date();
-    if (diff <= 0) {
-      daysEl.textContent = '00';
-      hoursEl.textContent = '00';
-      minutesEl.textContent = '00';
-      secondsEl.textContent = '00';
-      return;
-    }
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((diff / (1000 * 60)) % 60);
-    const seconds = Math.floor((diff / 1000) % 60);
-
-    daysEl.textContent = String(days).padStart(2, '0');
-    hoursEl.textContent = String(hours).padStart(2, '0');
-    minutesEl.textContent = String(minutes).padStart(2, '0');
-    secondsEl.textContent = String(seconds).padStart(2, '0');
-  };
-
-  updateTimer();
-  setInterval(updateTimer, 1000);
-}
-
-function initNewsletter() {
-  const form = document.getElementById('newsletterForm');
-  if (!form) return;
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    showToast('Thanks for subscribing!');
-    form.reset();
-  });
-}
-
 function initShopFilters() {
   const buttons = document.querySelectorAll('.filter-btn');
   if (!buttons.length) return;
+
+  const requestedCategory = new URLSearchParams(window.location.search).get('category');
+  const requestedButton = Array.from(buttons).find(button => button.dataset.filter === requestedCategory);
+  if (requestedButton) {
+    buttons.forEach(button => button.classList.remove('active'));
+    requestedButton.classList.add('active');
+    renderShopPage();
+  }
 
   buttons.forEach((button) => {
     button.addEventListener('click', () => {
@@ -447,9 +363,8 @@ function initShopFilters() {
 function renderCheckout() {
   const container = document.getElementById('checkoutItems');
   const subtotalEl = document.getElementById('checkoutSubtotal');
-  const shippingEl = document.getElementById('checkoutShipping');
   const totalEl = document.getElementById('checkoutTotal');
-  if (!container || !subtotalEl || !shippingEl || !totalEl) return;
+  if (!container || !subtotalEl || !totalEl) return;
 
   if (!cart.length) {
     container.innerHTML = `
@@ -459,14 +374,12 @@ function renderCheckout() {
       </div>
     `;
     subtotalEl.textContent = formatCurrency(0);
-    shippingEl.textContent = formatCurrency(0);
     totalEl.textContent = formatCurrency(0);
     return;
   }
 
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const shipping = subtotal > 0 ? 18 : 0;
-  const total = subtotal + shipping;
+  const total = subtotal;
 
   container.innerHTML = cart.map(item => `
     <div class="checkout-item">
@@ -480,35 +393,7 @@ function renderCheckout() {
   `).join('');
 
   subtotalEl.textContent = formatCurrency(subtotal);
-  shippingEl.textContent = formatCurrency(shipping);
   totalEl.textContent = formatCurrency(total);
-}
-
-function initCheckoutForm() {
-  const form = document.getElementById('checkoutForm');
-  if (!form) return;
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    if (!cart.length) {
-      showToast('Your cart is empty.');
-      return;
-    }
-
-    const successEl = document.getElementById('checkoutSuccess');
-    if (successEl) {
-      successEl.textContent = 'Order placed successfully! We will contact you shortly with shipping updates.';
-      successEl.classList.add('visible');
-    }
-
-    cart = [];
-    saveCart();
-    updateCartUI();
-    renderCheckout();
-    form.reset();
-    showToast('Order placed successfully!');
-  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -517,9 +402,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderShopPage();
   renderProductDetail();
   renderCheckout();
-  initNewsletter();
-  initCheckoutForm();
   initShopFilters();
-  initCountdown();
   updateCartUI();
 });

@@ -1,1 +1,59 @@
 ﻿
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Review items saved in your browser and learn about the current ordering status." />
+    <title>Cart and Ordering Information | MB Global Concept</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="checkout">
+    <div class="top-bar"><div class="container top-bar-inner"><div class="top-bar-group"><span>Product catalogue · online ordering is not available</span></div></div></div>
+    <header class="header" id="header">
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand" aria-label="MB Global Concept home page"><div class="brand-mark">MB</div><div class="brand-copy"><strong>MB Global</strong><span>Product catalogue</span></div></a>
+        <nav class="nav-links" id="navLinks"><a href="index.html">Home</a><a href="shop.html">Catalogue</a><a href="index.html#buying-guide">Buying guide</a><a href="checkout.html" aria-current="page">Cart &amp; ordering information</a></nav>
+        <div class="nav-actions"><button class="icon-btn cart-btn" id="cartBtn" type="button" aria-label="Shopping cart"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count" id="cartCount">0</span></button></div>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </header>
+    <main>
+      <section class="page-banner"><div class="container page-banner-inner"><div><p class="breadcrumb"><a href="index.html">Home</a> / Cart</p><h1>Cart and ordering information</h1></div></div></section>
+      <section class="checkout-shell"><div class="container">
+        <div class="catalogue-notice" role="note"><strong>Orders are not available.</strong> This site has no payment processor or order system. Items in the cart are saved only in this browser; nothing is sent to the store, reserved, or purchased.</div>
+        <div class="checkout-grid">
+          <section class="checkout-panel" aria-labelledby="cart-items-heading"><h2 id="cart-items-heading">Your cart preview</h2><div class="summary-list" id="checkoutItems"></div><a class="btn btn-primary" href="shop.html">Continue browsing</a></section>
+          <aside class="summary-panel"><h2>Price summary</h2><div class="summary-totals">
+            <div class="summary-total-row"><span>Items subtotal</span><strong id="checkoutSubtotal">$0.00</strong></div>
+            <div class="summary-total-row"><span>Shipping and taxes</span><strong>Not calculated</strong></div>
+            <div class="summary-total-row"><span>Item total</span><strong id="checkoutTotal">$0.00</strong></div>
+          </div><p class="checkout-note">Displayed item prices are from the catalogue and may need confirmation. No shipping, taxes, payment, or order confirmation are calculated here.</p></aside>
+        </div>
+      </div></section>
+      <section class="section"><div class="container">
+        <div class="section-head"><div class="kicker">Ordering status</div><h2>What is needed before <span>orders can be accepted?</span></h2><p>We do not collect personal or payment information on this page.</p></div>
+        <div class="features-grid">
+          <article class="feature-card"><div class="feature-icon"><i class="fa-solid fa-credit-card"></i></div><h3>Payment and order processing</h3><p>A secure payment provider and a connected order-management process have not been set up.</p></article>
+          <article class="feature-card"><div class="feature-icon"><i class="fa-solid fa-truck"></i></div><h3>Delivery and returns</h3><p>Shipping coverage, delivery charges, delivery timelines, and return or refund terms have not been published.</p></article>
+          <article class="feature-card"><div class="feature-icon"><i class="fa-solid fa-address-card"></i></div><h3>Store contact details</h3><p>Business contact information and customer-support details have not been published on this site.</p></article>
+        </div>
+      </div></section>
+    </main>
+    <footer class="footer"><div class="container footer-grid">
+      <div class="footer-brand"><a href="index.html" class="brand footer-logo"><div class="brand-mark">MB</div><div class="brand-copy"><strong>MB Global</strong><span>Product catalogue</span></div></a><p>A catalogue of electronics, bags, home products, and fitness accessories.</p></div>
+      <div><h3>Explore</h3><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Catalogue</a></li><li><a href="index.html#buying-guide">Buying guide</a></li></ul></div>
+      <div><h3>Ordering</h3><ul class="footer-links"><li><a href="checkout.html">Cart and order information</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+      <div><h3>Notice</h3><p>Online ordering, payment, and customer-support details are not currently available.</p></div>
+    </div><div class="container footer-bottom"><p>© 2026 MB Global Concept.</p></div></footer>
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar"><div class="cart-header"><h3><i class="fa-solid fa-bag-shopping"></i> Cart preview <span id="cartItemCount">0</span></h3><button type="button" class="cart-close" id="cartClose" aria-label="Close cart">&times;</button></div><div class="cart-items" id="cartItems"></div><div class="cart-footer"><p>Items are stored in this browser only. No order is placed.</p><a href="checkout.html" class="checkout-btn">View cart information</a></div></aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"><i class="fa-solid fa-circle-check"></i><span id="toastMessage">Added to cart</span></div>
+    <button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
+    <script src="script.js"></script>
+  </body>
+</html>
